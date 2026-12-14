@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio profesional de QA Engineer: pruebas funcionales, diseño de casos, gestión de defectos y automatización UI y API.">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Portafolio | QA Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --surface-3: #e9ecf5;
+      --text: #171b2b;
+      --muted: #687087;
+      --line: #e1e5ef;
+      --accent: #5148d8;
+      --accent-strong: #3f36bd;
+      --accent-soft: #eeedff;
+      --success: #16794e;
+      --success-soft: #e9f7ef;
+      --warning: #986313;
+      --warning-soft: #fff5df;
+      --shadow: 0 18px 50px rgba(34, 42, 75, .08);
+      --radius: 20px;
+      --radius-sm: 13px;
+      --max-width: 1160px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #10131d;
+      --surface: #191e2b;
+      --surface-2: #202738;
+      --surface-3: #2a3347;
+      --text: #f0f2fa;
+      --muted: #a7afc3;
+      --line: #30394d;
+      --accent: #aaa5ff;
+      --accent-strong: #c4c0ff;
+      --accent-soft: #292747;
+      --success: #75d7a5;
+      --success-soft: #1c382f;
+      --warning: #f0c36e;
+      --warning-soft: #3d3220;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+
+    .container { width: min(var(--max-width), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: white; background: linear-gradient(145deg, #6d65ed, #3931a9);
+      box-shadow: 0 7px 18px rgba(81, 72, 216, .24); font-size: 13px;
+    }
+    .brand-text { display: grid; line-height: 1.15; }
+    .brand-text small { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; margin-top: 4px; }
+    .header-actions, .main-nav { display: flex; align-items: center; gap: 8px; }
+    .main-nav a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 650;
+      padding: 9px 12px; border-radius: 10px; transition: background .18s, color .18s;
+    }
+    .main-nav a:hover { color: var(--text); background: var(--surface-2); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px;
+      color: var(--text); background: var(--surface); cursor: pointer; font-size: 13px; font-weight: 650;
+    }
+    .theme-toggle svg { width: 16px; height: 16px; }
+
+    .hero { padding: 76px 0 46px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .7fr); align-items: center; gap: 54px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
+      font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 2px; border-radius: 4px; background: currentColor; }
+    h1 { max-width: 760px; margin: 17px 0 16px; font-size: clamp(38px, 5.8vw, 66px); line-height: 1.04; letter-spacing: -.055em; }
+    .hero-copy { max-width: 680px; margin: 0; color: var(--muted); font-size: clamp(16px, 1.7vw, 19px); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 27px; }
+    .button-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 17px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 750;
+      transition: transform .18s, border-color .18s, background .18s;
+    }
+    .button-link:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button-link.primary { background: var(--accent); border-color: var(--accent); color: white; }
+    .button-link.primary:hover { background: var(--accent-strong); }
+    .button-link svg { width: 16px; height: 16px; }
+    .focus-card {
+      position: relative; overflow: hidden; padding: 25px; border: 1px solid var(--line);
+      border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .focus-card::after {
+      content: ""; position: absolute; width: 180px; height: 180px; right: -80px; top: -95px;
+      border-radius: 50%; background: var(--accent-soft); pointer-events: none;
+    }
+    .focus-label { position: relative; z-index: 1; margin: 0 0 15px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .focus-role { position: relative; z-index: 1; margin: 0 0 19px; font-size: 25px; line-height: 1.2; letter-spacing: -.04em; }
+    .focus-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 10px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 14px 0 60px; }
+    .metric-card { display: flex; align-items: center; gap: 14px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .metric-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent); }
+    .metric-icon svg { width: 19px; height: 19px; }
+    .metric-card strong { display: block; font-size: 22px; line-height: 1.1; letter-spacing: -.04em; }
+    .metric-card span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 650; line-height: 1.3; }
+
+    .section { padding: 28px 0 76px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .section-kicker { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(28px, 3.5vw, 38px); letter-spacing: -.045em; line-height: 1.15; }
+    .section-intro { max-width: 510px; margin: 0; color: var(--muted); font-size: 14px; }
+
+    .project-layout { display: grid; grid-template-columns: 274px minmax(0, 1fr); align-items: start; gap: 22px; }
+    .project-selector { display: grid; gap: 9px; position: sticky; top: 92px; }
+    .project-select {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 14px;
+      border: 1px solid var(--line); border-radius: 15px; background: var(--surface);
+      color: var(--text); text-align: left; cursor: pointer; transition: border-color .18s, background .18s, transform .18s;
+    }
+    .project-select:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .project-select[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .project-symbol { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--surface-2); color: var(--accent); }
+    .project-symbol svg { width: 18px; height: 18px; }
+    .project-select[aria-pressed="true"] .project-symbol { background: var(--surface); }
+    .project-select-copy { min-width: 0; display: grid; gap: 3px; }
+    .project-select-copy strong { font-size: 14px; line-height: 1.3; }
+    .project-select-copy small { color: var(--muted); font-size: 11px; line-height: 1.35; }
+
+    .project-panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .project-panel-header { padding: 27px 29px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(115deg, var(--surface), var(--surface-2)); }
+    .project-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 9px; background: var(--success-soft); color: var(--success); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .project-type { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .project-title-row h3 { margin: 0; font-size: clamp(27px, 3.3vw, 36px); letter-spacing: -.05em; line-height: 1.1; }
+    .project-subtitle { margin: 7px 0 0; color: var(--accent); font-size: 14px; font-weight: 750; }
+    .project-meta { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+    .project-meta span + span::before { content: "·"; padding: 0 7px; color: var(--line); }
+    .external-link {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text);
+      text-decoration: none; font-size: 12px; font-weight: 750; transition: border-color .18s;
+    }
+    .external-link:hover { border-color: var(--accent); color: var(--accent); }
+    .external-link svg { width: 14px; height: 14px; }
+
+    .tab-list { display: flex; gap: 4px; padding: 12px 21px 0; border-bottom: 1px solid var(--line); overflow-x: none; scrollbar-width: thin; }
+    .tab-button {
+      flex: 0 0 auto; position: relative; border: 0; border-radius: 9px 9px 0 0; padding: 11px 14px 13px;
+      background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 750;
+    }
+    .tab-button:hover { color: var(--text); background: var(--surface-2); }
+    .tab-button[aria-selected="true"] { color: var(--accent); }
+    .tab-button[aria-selected="true"]::after { content: ""; position: absolute; right: 12px; bottom: -1px; left: 12px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .project-content { padding: 25px 29px 30px; }
+    .content-pane { animation: fade-in .2s ease both; }
+    @keyframes fade-in { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .lead { max-width: 760px; margin: 0 0 22px; color: var(--text); font-size: 16px; line-height: 1.7; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 19px 0 24px; }
+    .stat-box { padding: 14px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); }
+    .stat-box strong { display: block; color: var(--accent); font-size: 26px; line-height: 1.15; letter-spacing: -.04em; }
+    .stat-box span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .content-block { min-width: 0; }
+    .content-block.full { grid-column: 1 / -1; }
+    .content-block h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 11px; font-size: 13px; letter-spacing: -.01em; }
+    .content-block h4::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+    .content-block p { margin: 0; color: var(--muted); font-size: 13px; }
+    .content-block ul, .content-block ol { margin: 0; padding-left: 19px; color: var(--muted); font-size: 13px; }
+    .content-block li { margin: 7px 0; padding-left: 2px; }
+    .content-block li::marker { color: var(--accent); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .tag-list li { margin: 0; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 650; }
+    .tag-list code { color: var(--accent); font-size: inherit; }
+    .callout { margin-top: 17px; padding: 13px 15px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--surface-2); color: var(--muted); font-size: 12px; }
+    .callout strong { color: var(--text); }
+    .callout.warning { border-left-color: var(--warning); }
+    .callout.success { border-left-color: var(--success); }
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .scope-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .scope-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .scope-card strong { font-size: 13px; }
+    .scope-card b { color: var(--accent); font-size: 21px; letter-spacing: -.04em; }
+    .scope-card p { font-size: 11px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 450px; font-size: 12px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+    tr:last-child td { border-bottom: 0; }
+    .expected-yes { color: var(--success); font-weight: 750; }
+    .expected-no { color: var(--warning); font-weight: 750; }
+    .step-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; counter-reset: steps; }
+    .step-list li { position: relative; min-height: 94px; margin: 0; padding: 13px 12px 12px 39px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-2); color: var(--muted); font-size: 11px; counter-increment: steps; }
+    .step-list li::before { content: counter(steps, decimal-leading-zero); position: absolute; top: 12px; left: 12px; color: var(--accent); font-size: 10px; font-weight: 850; }
+    .step-list strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 12px; }
+    .project-footer-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .project-footer-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 750; }
+    .project-footer-links a:hover { text-decoration: underline; }
+
+    .skills-section { padding: 64px 0 80px; border-top: 1px solid var(--line); background: var(--surface); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 25px; }
+    .skill-card { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--bg); }
+    .skill-card h3 { margin: 0 0 12px; font-size: 14px; letter-spacing: -.02em; }
+    .skill-card .tag-list li { background: var(--surface); }
+    .footer { padding: 25px 0 35px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 25px; grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr); }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .project-layout { grid-template-columns: 1fr; }
+      .project-selector { position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .project-select { flex-direction: column; gap: 8px; padding: 12px; }
+      .project-select-copy small { min-height: 29px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, var(--max-width)); }
+      .header-inner { min-height: 64px; gap: 10px; }
+      .brand-text small { display: none; }
+      .main-nav { gap: 0; }
+      .main-nav a { padding: 8px 9px; font-size: 12px; }
+      .theme-toggle { width: 39px; height: 39px; padding: 0; }
+      .theme-toggle span { display: none; }
+      .hero { padding: 54px 0 28px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      h1 { font-size: clamp(39px, 11vw, 53px); }
+      .focus-card { padding: 20px; }
+      .metrics-strip { gap: 8px; padding-bottom: 42px; }
+      .metric-card { align-items: flex-start; gap: 10px; padding: 12px; }
+      .metric-icon { flex-basis: 32px; width: 32px; height: 32px; }
+      .metric-card strong { font-size: 19px; }
+      .metric-card span:last-child { font-size: 10px; }
+      .section { padding: 17px 0 52px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .project-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .project-select { min-height: 105px; }
+      .project-select-copy small { min-height: 0; }
+      .project-panel-header { padding: 21px 19px 18px; }
+      .project-title-row { flex-direction: column; gap: 13px; }
+      .project-content { padding: 20px 19px 24px; }
+      .tab-list { padding-inline: 10px; }
+      .tab-button { padding-inline: 10px; }
+      .content-grid { grid-template-columns: 1fr; gap: 19px; }
+      .content-block.full { grid-column: auto; }
+      .scope-grid { grid-template-columns: 1fr 1fr; }
+      .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-section { padding: 49px 0 56px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">DL</span>
+        <span class="brand-text">Portafolio QA<small>Quality Assurance · Software Testing</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#habilidades">Habilidades</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span>Tema</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Portafolio de Quality Assurance</span>
+          <h1>Pruebas, análisis y automatización para asegurar la calidad del software.</h1>
+          <p class="hero-copy">Soy QA Engineer, Tecnólogo en Sistematización de Datos y estudiante de Ingeniería en Telemática. Este portafolio reúne mi experiencia práctica en pruebas funcionales, diseño de casos de prueba, documentación de defectos y automatización de pruebas de interfaz y API.</p>
+          <div class="hero-actions">
+            <a class="button-link primary" href="#proyectos">Explorar proyectos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button-link" href="https://github.com/D-LozanoC" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            <a class="button-link" href="https://www.linkedin.com/in/david-lozano-clavijo/" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          </div>
+        </div>
+        <aside class="focus-card" aria-label="Áreas de enfoque">
+          <p class="focus-label">Áreas de enfoque</p>
+          <h2 class="focus-role">QA Engineering</h2>
+          <div class="focus-tags">
+            <span class="pill">Manual Testing</span>
+            <span class="pill">API Testing</span>
+            <span class="pill">UI Automation</span>
+            <span class="pill">Python</span>
+            <span class="pill">Selenium</span>
+            <span class="pill">Test Design</span><span class="pill">Jira</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container metrics-strip" aria-label="Resumen del portafolio">
+      <div class="metric-card">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <div><strong>4</strong><span>Proyectos documentados</span></div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+        <div><strong>151</strong><span>Elementos de prueba · Urban Scooter</span></div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+        <div><strong>28</strong><span>Reportes de errores · Urban Scooter</span></div>
+      </div>
+      <div class="metric-card">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M8 10l2.5 2.5L16 7"/></svg></span>
+        <div><strong>18</strong><span>Pruebas automatizadas · UI y API</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">Trabajo seleccionado</p><h2>Proyectos</h2></div>
+          <p class="section-intro">Explora los objetivos de prueba, los escenarios evaluados, las técnicas aplicadas, las herramientas utilizadas y los resultados de cada proyecto.</p>
+        </div>
+
+        <div class="project-layout">
+          <nav class="project-selector" aria-label="Seleccionar proyecto">
+            <button class="project-select" type="button" data-go="urban-scooter" aria-pressed="true">
+              <span class="project-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 18l2-8h6l2 8M11 10V6h4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+              <span class="project-select-copy"><strong>Urban Scooter</strong><small>QA funcional · Web, móvil y API</small></span>
+            </button>
+            <button class="project-select" type="button" data-go="urban-routes" aria-pressed="false">
+              <span class="project-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 21h8m-4-2v2M7 9h10M7 13h5"/></svg></span>
+              <span class="project-select-copy"><strong>Urban Routes</strong><small>Automatización de interfaz</small></span>
+            </button>
+            <button class="project-select" type="button" data-go="urban-grocers" aria-pressed="false">
+              <span class="project-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="m16 16 1.5 1.5L20 15"/></svg></span>
+              <span class="project-select-copy"><strong>Urban Grocers</strong><small>Automatización de API</small></span>
+            </button>
+            <button class="project-select" type="button" data-go="remembo" aria-pressed="false">
+              <span class="project-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 6h13M8 10h8m-8 4h6"/></svg></span>
+              <span class="project-select-copy"><strong>Remembo</strong><small>QA funcional · Proyecto de grado</small></span>
+            </button>
+          </nav>
+
+          <div class="project-stage">
+            <!-- URBAN SCOOTER -->
+            <article class="project-panel" id="urban-scooter" data-project-view>
+              <header class="project-panel-header">
+                <div class="project-topline"><span class="status">Completado</span><span class="project-type">Proyecto final · TripleTen</span></div>
+                <div class="project-title-row"><div><h3>Urban Scooter</h3><p class="project-subtitle">Final QA Engineering Project</p></div><a class="external-link" href="https://1drv.ms/x/c/abcff008918377e4/IQBW1-NGogwPQJ4s4_uyDeWHARe9RvK12xADL0jyy6Y8z1I?e=7y9GUa" target="_blank" rel="noopener noreferrer">Ver evidencia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+                <p class="project-meta"><span>Diciembre de 2026</span><span>TripleTen · QA Engineering</span><span>Rol: QA Engineer</span></p>
+              </header>
+              <div class="tab-list" role="tablist" aria-label="Secciones de Urban Scooter">
+                <button class="tab-button" type="button" role="tab" id="scooter-tab-summary" aria-controls="scooter-summary" aria-selected="true" data-pane="summary">Resumen</button>
+                <button class="tab-button" type="button" role="tab" id="scooter-tab-work" aria-controls="scooter-work" aria-selected="false" data-pane="work" tabindex="-1">Mi trabajo</button>
+                <button class="tab-button" type="button" role="tab" id="scooter-tab-detail" aria-controls="scooter-detail" aria-selected="false" data-pane="detail" tabindex="-1">Detalle técnico</button>
+                <button class="tab-button" type="button" role="tab" id="scooter-tab-results" aria-controls="scooter-results" aria-selected="false" data-pane="results" tabindex="-1">Resultados</button>
+              </div>
+              <div class="project-content">
+                <section class="content-pane" id="scooter-summary" role="tabpanel" aria-labelledby="scooter-tab-summary" data-p="summary">
+                  <p class="lead">Proyecto de aseguramiento de calidad enfocado en validar una plataforma de alquiler de scooters eléctricos en sus componentes web, móvil y backend mediante API.</p>
+                  <div class="stats-grid"><div class="stat-box"><strong>151</strong><span>Elementos de prueba diseñados y ejecutados</span></div><div class="stat-box"><strong>28</strong><span>Reportes de errores documentados en Jira</span></div><div class="stat-box"><strong>3</strong><span>Áreas: web, móvil y API</span></div></div>
+                  <div class="content-grid">
+                    <div class="content-block"><h4>Objetivo</h4><p>Verificar que las funcionalidades de la plataforma y sus servicios respondieran de acuerdo con los requisitos, identificando inconsistencias en distintos escenarios de uso.</p></div>
+                    <div class="content-block"><h4>Herramientas</h4><ul class="tag-list"><li>Excel</li><li>Android Studio</li><li>Postman</li><li>DevTools</li><li>Jira</li></ul></div>
+                  </div>
+                </section>
+                <section class="content-pane" id="scooter-work" role="tabpanel" aria-labelledby="scooter-tab-work" data-p="work" hidden>
+                  <div class="content-block"><h4>Responsabilidades y actividades</h4><ul>
+                    <li>Analicé los requisitos para identificar comportamientos esperados, reglas de validación y escenarios de prueba.</li>
+                    <li>Diseñé y ejecuté casos de prueba y listas de comprobación para las diferentes funcionalidades.</li>
+                    <li>En web, validé el seguimiento de pedidos, la información del usuario, los estados, las cancelaciones y los retrasos en las entregas.</li>
+                    <li>En formularios, comprobé campos, formatos, longitudes y límites mediante valores válidos e inválidos.</li>
+                    <li>En móvil, validé notificaciones push, su contenido y el comportamiento de la aplicación en primer plano, segundo plano y cerrada, además de escenarios de conectividad.</li>
+                    <li>En API, probé operaciones de creación y eliminación de repartidores, consulta de pedidos por número de seguimiento y cancelación de pedidos.</li>
+                    <li>Documenté defectos en Jira con títulos descriptivos, pasos de reproducción, resultados esperados y resultados actuales.</li>
+                  </ul></div>
+                </section>
+                <section class="content-pane" id="scooter-detail" role="tabpanel" aria-labelledby="scooter-tab-detail" data-p="detail" hidden>
+                  <div class="content-block full"><h4>Distribución de los elementos de prueba</h4><div class="scope-grid">
+                    <div class="scope-card"><div class="scope-card-top"><strong>Checklist web</strong><b>45</b></div><p>Validaciones de interfaz y comportamiento funcional.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Validación de datos</strong><b>36</b></div><p>Escenarios de formularios y reglas de entrada.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Casos móviles</strong><b>19</b></div><p>Notificaciones, estados de aplicación y conectividad.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Validaciones API</strong><b>51</b></div><p>Operaciones y respuestas de los servicios backend.</p></div>
+                  </div></div>
+                  <div class="content-grid" style="margin-top:21px">
+                    <div class="content-block"><h4>Técnicas de diseño</h4><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Tablas de decisión</li></ul></div>
+                    <div class="content-block"><h4>Ejemplo de defecto · TAREA2_003</h4><p>El mensaje mostrado al ingresar un valor inválido en el campo Address no coincidía con el comportamiento especificado en los requisitos.</p><div class="callout"><strong>Esperado:</strong> mensaje de validación definido en los requisitos.<br><strong>Actual:</strong> la aplicación mostraba un mensaje diferente.</div></div>
+                  </div>
+                  <div class="callout">Los 151 elementos incluyen checklists, escenarios de validación y casos de prueba; no todos corresponden a casos formales con la misma estructura.</div>
+                </section>
+                <section class="content-pane" id="scooter-results" role="tabpanel" aria-labelledby="scooter-tab-results" data-p="results" hidden>
+                  <div class="content-block"><h4>Evaluación</h4><p>La revisión final de TripleTen destacó la organización de las pruebas, la aplicación de técnicas de diseño, la documentación de defectos y la validación de servicios API.</p></div>
+                  <div class="project-footer-links"><a href="https://1drv.ms/x/c/abcff008918377e4/IQBW1-NGogwPQJ4s4_uyDeWHARe9RvK12xADL0jyy6Y8z1I?e=7y9GUa" target="_blank" rel="noopener noreferrer">Abrir casos de prueba y reportes de error ↗</a></div>
+                </section>
+              </div>
+            </article>
+
+            <!-- URBAN ROUTES -->
+            <article class="project-panel" id="urban-routes" data-project-view hidden>
+              <header class="project-panel-header">
+                <div class="project-topline"><span class="status">Completado</span><span class="project-type">Proyecto de automatización · TripleTen</span></div>
+                <div class="project-title-row"><div><h3>Urban Routes</h3><p class="project-subtitle">UI Test Automation</p></div><a class="external-link" href="https://github.com/D-LozanoC/qa-project-Urban-Routes-es" target="_blank" rel="noopener noreferrer">Ver GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+                <p class="project-meta"><span>Septiembre de 2026</span><span>TripleTen · QA Engineering</span><span>Rol: QA Automation Engineer</span></p>
+              </header>
+              <div class="tab-list" role="tablist" aria-label="Secciones de Urban Routes">
+                <button class="tab-button" type="button" role="tab" id="routes-tab-summary" aria-controls="routes-summary" aria-selected="true" data-pane="summary">Resumen</button>
+                <button class="tab-button" type="button" role="tab" id="routes-tab-work" aria-controls="routes-work" aria-selected="false" data-pane="work" tabindex="-1">Mi trabajo</button>
+                <button class="tab-button" type="button" role="tab" id="routes-tab-detail" aria-controls="routes-detail" aria-selected="false" data-pane="detail" tabindex="-1">Flujo automatizado</button>
+                <button class="tab-button" type="button" role="tab" id="routes-tab-results" aria-controls="routes-results" aria-selected="false" data-pane="results" tabindex="-1">Resultados</button>
+              </div>
+              <div class="project-content">
+                <section class="content-pane" id="routes-summary" role="tabpanel" aria-labelledby="routes-tab-summary" data-p="summary">
+                  <p class="lead">Automatización del flujo de solicitud de un taxi en una aplicación web. Las pruebas verifican las interacciones del usuario desde la configuración de la ruta hasta la asignación del conductor.</p>
+                  <div class="stats-grid"><div class="stat-box"><strong>9</strong><span>Pruebas automatizadas</span></div><div class="stat-box"><strong>POM</strong><span>Patrón Page Object Model</span></div><div class="stat-box"><strong>Python</strong><span>Lenguaje de automatización</span></div></div>
+                  <div class="content-grid"><div class="content-block"><h4>Objetivo</h4><p>Comprobar el flujo de solicitud de transporte y validar el comportamiento de los elementos de la interfaz en cada etapa del proceso.</p></div><div class="content-block"><h4>Herramientas</h4><ul class="tag-list"><li>Python</li><li>Selenium WebDriver</li><li>pytest</li><li>DevTools</li><li>Git</li><li>GitHub</li></ul></div></div>
+                </section>
+                <section class="content-pane" id="routes-work" role="tabpanel" aria-labelledby="routes-tab-work" data-p="work" hidden>
+                  <div class="content-block"><h4>Responsabilidades y actividades</h4><ul>
+                    <li>Implementé nueve pruebas automatizadas utilizando Python y pytest.</li>
+                    <li>Centralicé los localizadores y métodos de interacción con la página en la clase <code>UrbanRoutesPage</code>, aplicando Page Object Model (POM).</li>
+                    <li>Automaticé interacciones para completar formularios, seleccionar opciones, utilizar modales y comprobar estados de la interfaz.</li>
+                    <li>Utilicé esperas explícitas con <code>WebDriverWait</code> y <code>Expected Conditions</code> para sincronizar la ejecución con los cambios de la página.</li>
+                    <li>Incorporé aserciones para verificar los resultados esperados de cada etapa.</li>
+                    <li>Utilicé el helper <code>retrieve_phone_code()</code> proporcionado por el proyecto para recuperar el código de confirmación telefónica.</li>
+                  </ul></div>
+                </section>
+                <section class="content-pane" id="routes-detail" role="tabpanel" aria-labelledby="routes-tab-detail" data-p="detail" hidden>
+                  <div class="content-block full"><h4>Flujo automatizado</h4><ol class="step-list">
+                    <li><strong>Configurar direcciones</strong>Ingresar origen y destino.</li>
+                    <li><strong>Seleccionar tarifa</strong>Elegir la tarifa Comfort.</li>
+                    <li><strong>Confirmar teléfono</strong>Ingresar el número y recuperar el código.</li>
+                    <li><strong>Agregar tarjeta</strong>Registrar la tarjeta y completar la confirmación.</li>
+                    <li><strong>Mensaje al conductor</strong>Escribir las instrucciones del viaje.</li>
+                    <li><strong>Artículos adicionales</strong>Solicitar manta y pañuelos.</li>
+                    <li><strong>Agregar helados</strong>Solicitar dos helados.</li>
+                    <li><strong>Solicitar taxi</strong>Verificar el modal de búsqueda.</li>
+                    <li><strong>Información del conductor</strong>Comprobar la información del viaje tras la asignación.</li>
+                  </ol></div>
+                  <div class="content-block" style="margin-top:20px"><h4>Organización técnica</h4><p><code>UrbanRoutesPage</code> agrupa localizadores y operaciones de la interfaz, mientras que <code>TestUrbanRoutes</code> contiene las pruebas automatizadas.</p></div>
+                </section>
+                <section class="content-pane" id="routes-results" role="tabpanel" aria-labelledby="routes-tab-results" data-p="results" hidden>
+                  <div class="content-block"><h4>Evaluación</h4><p>La revisión de TripleTen destacó el uso de pytest, la organización con Page Object Model, la implementación del helper de confirmación y la inclusión de aserciones.</p></div>
+                  <div class="callout warning"><strong>Consideración de ejecución:</strong> las pruebas reutilizan una misma instancia de Chrome y conservan el estado de la aplicación entre ellas. Por este motivo, la suite debe ejecutarse secuencialmente y no representa nueve escenarios completamente aislados.</div>
+                  <div class="project-footer-links"><a href="https://github.com/D-LozanoC/qa-project-Urban-Routes-es" target="_blank" rel="noopener noreferrer">Ver código fuente en GitHub ↗</a></div>
+                </section>
+              </div>
+            </article>
+
+            <!-- URBAN GROCERS -->
+            <article class="project-panel" id="urban-grocers" data-project-view hidden>
+              <header class="project-panel-header">
+                <div class="project-topline"><span class="status">Completado</span><span class="project-type">Proyecto de automatización · TripleTen</span></div>
+                <div class="project-title-row"><div><h3>Urban Grocers</h3><p class="project-subtitle">API Test Automation</p></div><a class="external-link" href="https://github.com/D-LozanoC/qa-project-Urban-Grocers-app-es" target="_blank" rel="noopener noreferrer">Ver GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+                <p class="project-meta"><span>Octubre de 2026</span><span>TripleTen · QA Engineering</span><span>Rol: QA Automation Engineer</span></p>
+              </header>
+              <div class="tab-list" role="tablist" aria-label="Secciones de Urban Grocers">
+                <button class="tab-button" type="button" role="tab" id="grocers-tab-summary" aria-controls="grocers-summary" aria-selected="true" data-pane="summary">Resumen</button>
+                <button class="tab-button" type="button" role="tab" id="grocers-tab-work" aria-controls="grocers-work" aria-selected="false" data-pane="work" tabindex="-1">Mi trabajo</button>
+                <button class="tab-button" type="button" role="tab" id="grocers-tab-detail" aria-controls="grocers-detail" aria-selected="false" data-pane="detail" tabindex="-1">Escenarios</button>
+                <button class="tab-button" type="button" role="tab" id="grocers-tab-results" aria-controls="grocers-results" aria-selected="false" data-pane="results" tabindex="-1">Resultados</button>
+              </div>
+              <div class="project-content">
+                <section class="content-pane" id="grocers-summary" role="tabpanel" aria-labelledby="grocers-tab-summary" data-p="summary">
+                  <p class="lead">Automatización de pruebas API para validar el endpoint de creación de kits de productos y el comportamiento del parámetro <code>name</code> ante entradas válidas e inválidas.</p>
+                  <div class="stats-grid"><div class="stat-box"><strong>9</strong><span>Pruebas automatizadas</span></div><div class="stat-box"><strong>5</strong><span>Escenarios positivos</span></div><div class="stat-box"><strong>4</strong><span>Escenarios negativos</span></div></div>
+                  <div class="content-grid"><div class="content-block"><h4>Objetivo</h4><p>Verificar que el servicio acepte los valores válidos y rechace los inválidos al crear un kit, contrastando los códigos HTTP y las respuestas JSON con los resultados esperados.</p></div><div class="content-block"><h4>Herramientas</h4><ul class="tag-list"><li>Python</li><li>pytest</li><li>Requests</li><li>REST API</li><li>JSON</li><li>GitHub</li></ul></div></div>
+                </section>
+                <section class="content-pane" id="grocers-work" role="tabpanel" aria-labelledby="grocers-tab-work" data-p="work" hidden>
+                  <div class="content-block"><h4>Responsabilidades y actividades</h4><ul>
+                    <li>Diseñé nueve escenarios positivos y negativos para validar el parámetro <code>name</code>.</li>
+                    <li>Implementé cada escenario como una función de prueba individual utilizando Python y pytest.</li>
+                    <li>Utilicé Requests para construir y enviar solicitudes HTTP al servicio API.</li>
+                    <li>Implementé el flujo de autenticación mediante Bearer Token: creación de usuario de prueba, obtención del token y uso en solicitudes protegidas.</li>
+                    <li>Verifiqué los códigos de estado HTTP y el contenido de las respuestas JSON.</li>
+                    <li>Separé configuración, datos de prueba, envío de solicitudes y funciones de test en archivos distintos.</li>
+                  </ul></div>
+                </section>
+                <section class="content-pane" id="grocers-detail" role="tabpanel" aria-labelledby="grocers-tab-detail" data-p="detail" hidden>
+                  <div class="content-block full"><h4>Escenarios automatizados</h4><div class="table-wrap"><table><thead><tr><th>ID</th><th>Escenario</th><th>Resultado esperado</th></tr></thead><tbody>
+                    <tr><td>UG-01</td><td>Nombre de un carácter</td><td class="expected-yes">Aceptado</td></tr>
+                    <tr><td>UG-02</td><td>Nombre de 511 caracteres</td><td class="expected-yes">Aceptado</td></tr>
+                    <tr><td>UG-03</td><td>Nombre vacío</td><td class="expected-no">Rechazado</td></tr>
+                    <tr><td>UG-04</td><td>Nombre de 512 caracteres</td><td class="expected-no">Rechazado</td></tr>
+                    <tr><td>UG-05</td><td>Caracteres especiales</td><td class="expected-yes">Aceptado</td></tr>
+                    <tr><td>UG-06</td><td>Espacios en el nombre</td><td class="expected-yes">Aceptado</td></tr>
+                    <tr><td>UG-07</td><td>Números representados como texto</td><td class="expected-yes">Aceptado</td></tr>
+                    <tr><td>UG-08</td><td>Parámetro ausente</td><td class="expected-no">Rechazado</td></tr>
+                    <tr><td>UG-09</td><td>Valor numérico en lugar de texto</td><td class="expected-no">Rechazado</td></tr>
+                  </tbody></table></div></div>
+                  <div class="content-grid" style="margin-top:20px"><div class="content-block"><h4>Técnicas de diseño</h4><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Pruebas positivas</li><li>Pruebas negativas</li></ul></div><div class="content-block"><h4>Autenticación</h4><p>Se crea un usuario de prueba, se obtiene un Bearer Token y se utiliza para realizar solicitudes protegidas.</p></div></div>
+                </section>
+                <section class="content-pane" id="grocers-results" role="tabpanel" aria-labelledby="grocers-tab-results" data-p="results" hidden>
+                  <div class="content-block"><h4>Estructura del proyecto</h4><ul>
+                    <li><code>configuration.py</code>: URL base y rutas.</li>
+                    <li><code>data.py</code>: datos utilizados en las pruebas.</li>
+                    <li><code>sender_stand_request.py</code>: funciones para enviar solicitudes API.</li>
+                    <li><code>create_kit_name_kit_test.py</code>: implementación de los nueve escenarios.</li>
+                  </ul></div>
+                  <div class="callout success">El proyecto fue revisado por TripleTen y aprobado con observaciones.</div>
+                  <div class="callout"><strong>Alcance:</strong> las pruebas se enfocan en el parámetro <code>name</code> del endpoint de creación de kits. Los nueve tests se implementaron individualmente, sin fixtures ni <code>pytest.mark.parametrize</code>.</div>
+                  <div class="project-footer-links"><a href="https://github.com/D-LozanoC/qa-project-Urban-Grocers-app-es" target="_blank" rel="noopener noreferrer">Ver código fuente en GitHub ↗</a></div>
+                </section>
+              </div>
+            </article>
+
+            <!-- REMEMBO -->
+            <article class="project-panel" id="remembo" data-project-view hidden>
+              <header class="project-panel-header">
+                <div class="project-topline"><span class="status">Proyecto de grado aprobado</span><span class="project-type">Caso de estudio QA · Universidad Distrital Francisco José de Caldas</span></div>
+                <div class="project-title-row"><div><h3>Remembo</h3><p class="project-subtitle">Pruebas funcionales · Validación de requisitos</p></div><a class="external-link" href="https://github.com/D-LozanoC/remembo" target="_blank" rel="noopener noreferrer">Ver GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+                <p class="project-meta"><span>Noviembre de 2024 – Julio de 2026</span><span>Proyecto de grado</span><span>Enfoque: QA y validación funcional</span></p>
+              </header>
+              <div class="tab-list" role="tablist" aria-label="Secciones de Remembo">
+                <button class="tab-button" type="button" role="tab" id="remembo-tab-summary" aria-controls="remembo-summary" aria-selected="true" data-pane="summary">Resumen</button>
+                <button class="tab-button" type="button" role="tab" id="remembo-tab-work" aria-controls="remembo-work" aria-selected="false" data-pane="work" tabindex="-1">Trabajo de QA</button>
+                <button class="tab-button" type="button" role="tab" id="remembo-tab-detail" aria-controls="remembo-detail" aria-selected="false" data-pane="detail" tabindex="-1">Producto y evidencias</button>
+                <button class="tab-button" type="button" role="tab" id="remembo-tab-results" aria-controls="remembo-results" aria-selected="false" data-pane="results" tabindex="-1">Resultado</button>
+              </div>
+              <div class="project-content">
+                <section class="content-pane" id="remembo-summary" role="tabpanel" aria-labelledby="remembo-tab-summary" data-p="summary">
+                  <p class="lead">Remembo es un sistema de gestión del conocimiento personal que busca apoyar la organización y retención del aprendizaje mediante técnicas de aprendizaje activo y herramientas de inteligencia artificial. En este caso de estudio presento mi participación en el aseguramiento de calidad del producto.</p>
+                  <div class="stats-grid"><div class="stat-box"><strong>QA manual</strong><span>Pruebas funcionales</span></div><div class="stat-box"><strong>Requisitos</strong><span>Base para definir el comportamiento esperado</span></div><div class="stat-box"><strong>Casos</strong><span>Diseño, ejecución y documentación</span></div></div>
+                  <div class="content-grid"><div class="content-block"><h4>Objetivo del producto</h4><p>Facilitar que los estudiantes organicen, repasen y apliquen el conocimiento mediante flashcards, evaluaciones rápidas, seguimiento del progreso y personalización apoyada en IA.</p></div><div class="content-block"><h4>Enfoque de QA</h4><p>Analizar los requisitos, diseñar escenarios funcionales, comprobar el comportamiento de las funcionalidades y documentar los resultados obtenidos frente a los esperados.</p></div></div>
+                </section>
+                <section class="content-pane" id="remembo-work" role="tabpanel" aria-labelledby="remembo-tab-work" data-p="work" hidden>
+                  <div class="content-block"><h4>Actividades de aseguramiento de calidad</h4><ul>
+                    <li>Analicé los requisitos del sistema para identificar las condiciones y el comportamiento esperado de las funcionalidades.</li>
+                    <li>Diseñé y ejecuté casos de prueba funcionales manuales para comprobar el comportamiento de la plataforma.</li>
+                    <li>Definí precondiciones y datos de prueba para preparar los escenarios de validación.</li>
+                    <li>Documenté los pasos de ejecución y comparé los resultados obtenidos con los resultados esperados.</li>
+                    <li>Registré la evidencia de las pruebas dentro de la documentación del proyecto.</li>
+                  </ul></div>
+                </section>
+                <section class="content-pane" id="remembo-detail" role="tabpanel" aria-labelledby="remembo-tab-detail" data-p="detail" hidden>
+                  <div class="content-grid">
+                    <div class="content-block"><h4>Contexto funcional del producto</h4><ul>
+                      <li><strong>Flashcards inteligentes:</strong> recursos para repasar y reforzar la retención del conocimiento.</li>
+                      <li><strong>Evaluaciones rápidas:</strong> cuestionarios para practicar y comprobar lo aprendido.</li>
+                      <li><strong>Seguimiento:</strong> consulta del progreso del estudiante.</li>
+                      <li><strong>Personalización con IA:</strong> capacidades orientadas a adaptar la experiencia de aprendizaje.</li>
+                    </ul></div>
+                    <div class="content-block"><h4>Evidencia de pruebas</h4><ul>
+                      <li>Casos de prueba funcionales con precondiciones y datos de prueba.</li>
+                      <li>Pasos de ejecución definidos para facilitar la repetición de los escenarios.</li>
+                      <li>Resultados esperados y obtenidos para contrastar el comportamiento del sistema.</li>
+                    </ul><p style="margin-top:12px"><strong>Ejemplos de casos documentados:</strong></p><ul class="tag-list" style="margin-top:8px"><li><code>CP-302</code></li><li><code>CP-303</code></li><li><code>CP-304</code></li><li><code>CP-305</code></li><li><code>CP-403</code></li></ul></div>
+                  </div>
+                </section>
+                <section class="content-pane" id="remembo-results" role="tabpanel" aria-labelledby="remembo-tab-results" data-p="results" hidden>
+                  <div class="content-block"><h4>Cierre del proyecto</h4><p>El proyecto de grado fue presentado ante el jurado y recibió una evaluación aprobatoria en julio de 2026. Este caso de estudio recoge las actividades de QA realizadas durante el proyecto.</p></div>
+                  <div class="project-footer-links"><a href="https://github.com/D-LozanoC/remembo" target="_blank" rel="noopener noreferrer">Repositorio del producto ↗</a><a href="https://repository.udistrital.edu.co/items/7cfa8e5a-fc25-48ac-8019-9fdcdf2725ee" target="_blank" rel="noopener noreferrer">Documento del proyecto de grado ↗</a><a href="https://remembo-six.vercel.app/" target="_blank" rel="noopener noreferrer">Prototipo de la aplicación ↗</a></div>
+                </section>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="habilidades">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">Conocimientos y herramientas</p><h2>Habilidades</h2></div>
+          <p class="section-intro">Métodos de prueba, técnicas de diseño, herramientas y tecnologías de automatización utilizadas en los proyectos.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>Pruebas de software</h3><ul class="tag-list"><li>Pruebas funcionales manuales</li><li>Diseño de casos de prueba</li><li>Pruebas web y móviles</li><li>API Testing</li><li>Pruebas positivas y negativas</li><li>Reporte de defectos</li></ul></article>
+          <article class="skill-card"><h3>Técnicas de diseño</h3><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Tablas de decisión</li><li>Validación de requisitos</li><li>Checklists</li></ul></article>
+          <article class="skill-card"><h3>Automatización de pruebas</h3><ul class="tag-list"><li>Python</li><li>pytest</li><li>Selenium WebDriver</li><li>Requests</li><li>Page Object Model</li><li>WebDriverWait</li><li>Expected Conditions</li></ul></article>
+          <article class="skill-card"><h3>Herramientas de QA</h3><ul class="tag-list"><li>Postman</li><li>Jira</li><li>Android Studio</li><li>Chrome</li><li>Git y GitHub</li><li>pytest</li><li>Selenium WebDriver</li><li>Requests</li></ul></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>QA Engineer · David Lozano</span>
+      <nav class="footer-links" aria-label="Enlaces externos"><a href="https://github.com/D-LozanoC" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/david-lozano-clavijo/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#inicio">Volver al inicio ↑</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const projectViews = [...document.querySelectorAll("[data-project-view]")];
+      const projectButtons = [...document.querySelectorAll("[data-go]")];
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      const moonIcon = '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>';
+
+      function showProject(id, updateHash = true) {
+        const selected = projectViews.find((view) => view.id === id) || projectViews[0];
+        projectViews.forEach((view) => { view.hidden = view !== selected; });
+        projectButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.go === selected.id));
+        });
+        if (updateHash && window.location.hash !== `#${selected.id}`) {
+          history.replaceState(null, "", `#${selected.id}`);
+        }
+      }
+
+      function activateTab(button) {
+        const panel = button.closest(".project-panel");
+        if (!panel) return;
+        const selectedPane = button.dataset.pane;
+        panel.querySelectorAll('[role="tab"]').forEach((tab) => {
+          const isSelected = tab === button;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+        });
+        panel.querySelectorAll("[data-p]").forEach((pane) => {
+          pane.hidden = pane.dataset.p !== selectedPane;
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const projectButton = event.target.closest("[data-go]");
+        if (projectButton) {
+          showProject(projectButton.dataset.go);
+          return;
+        }
+        const tabButton = event.target.closest('[role="tab"][data-pane]');
+        if (tabButton) activateTab(tabButton);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        const tab = event.target.closest('[role="tab"]');
+        if (!tab || !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+        let index = tabs.indexOf(tab);
+        if (event.key === "ArrowRight") index = (index + 1) % tabs.length;
+        if (event.key === "ArrowLeft") index = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") index = 0;
+        if (event.key === "End") index = tabs.length - 1;
+        event.preventDefault();
+        tabs[index].focus();
+        activateTab(tabs[index]);
+      });
+
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Activar tema claro" : "Activar tema oscuro");
+        themeIcon.innerHTML = isDark ? moonIcon : sunIcon;
+        try { localStorage.setItem("portfolio-theme", theme); } catch (_) { /* El tema sigue funcionando sin almacenamiento. */ }
+      }
+
+      let initialTheme = "light";
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "dark" || savedTheme === "light") initialTheme = savedTheme;
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) initialTheme = "dark";
+      } catch (_) { /* Usa el tema claro por defecto. */ }
+      setTheme(initialTheme);
+      themeToggle.addEventListener("click", () => {
+        setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      });
+
+      const hash = window.location.hash.slice(1);
+      if (projectViews.some((view) => view.id === hash)) showProject(hash, false);
+      else showProject("urban-scooter", false);
+    })();
+  </script>
+</body>
+</html>
