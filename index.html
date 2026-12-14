@@ -420,44 +420,75 @@
               <div class="tab-list" role="tablist" aria-label="Secciones de Urban Scooter">
                 <button class="tab-button" type="button" role="tab" id="scooter-tab-summary" aria-controls="scooter-summary" aria-selected="true" data-pane="summary">Resumen</button>
                 <button class="tab-button" type="button" role="tab" id="scooter-tab-work" aria-controls="scooter-work" aria-selected="false" data-pane="work" tabindex="-1">Mi trabajo</button>
-                <button class="tab-button" type="button" role="tab" id="scooter-tab-detail" aria-controls="scooter-detail" aria-selected="false" data-pane="detail" tabindex="-1">Detalle técnico</button>
+                <button class="tab-button" type="button" role="tab" id="scooter-tab-detail" aria-controls="scooter-detail" aria-selected="false" data-pane="detail" tabindex="-1">Flujo y pruebas</button>
                 <button class="tab-button" type="button" role="tab" id="scooter-tab-results" aria-controls="scooter-results" aria-selected="false" data-pane="results" tabindex="-1">Resultados</button>
               </div>
               <div class="project-content">
                 <section class="content-pane" id="scooter-summary" role="tabpanel" aria-labelledby="scooter-tab-summary" data-p="summary">
-                  <p class="lead">Proyecto de aseguramiento de calidad enfocado en validar una plataforma de alquiler de scooters eléctricos en sus componentes web, móvil y backend mediante API.</p>
-                  <div class="stats-grid"><div class="stat-box"><strong>151</strong><span>Elementos de prueba diseñados y ejecutados</span></div><div class="stat-box"><strong>28</strong><span>Reportes de errores documentados en Jira</span></div><div class="stat-box"><strong>3</strong><span>Áreas: web, móvil y API</span></div></div>
-                  <div class="content-grid">
-                    <div class="content-block"><h4>Objetivo</h4><p>Verificar que las funcionalidades de la plataforma y sus servicios respondieran de acuerdo con los requisitos, identificando inconsistencias en distintos escenarios de uso.</p></div>
-                    <div class="content-block"><h4>Herramientas</h4><ul class="tag-list"><li>Excel</li><li>Android Studio</li><li>Postman</li><li>DevTools</li><li>Jira</li></ul></div>
+                  <p class="lead">Urban Scooter es un servicio de alquiler de scooters eléctricos. Los clientes solicitan el alquiler y consultan su estado desde una aplicación web; los repartidores gestionan las solicitudes y las entregas desde una aplicación Android. Ambos componentes se comunican con un backend que administra pedidos y repartidores. Mi proyecto evaluó este flujo de extremo a extremo en web, móvil y API.</p>
+                  <div class="stats-grid"><div class="stat-box"><strong>151</strong><span>Elementos de prueba diseñados y ejecutados</span></div><div class="stat-box"><strong>28</strong><span>Reportes de errores documentados en Jira</span></div><div class="stat-box"><strong>3</strong><span>Componentes evaluados: web, móvil y API</span></div></div>
+                  <div class="content-block full"><h4>Cómo funciona la aplicación</h4><div class="scope-grid">
+                    <div class="scope-card"><div class="scope-card-top"><strong>Web para clientes</strong></div><p>El cliente completa sus datos, dirección, estación de metro, fecha y duración del alquiler, color del scooter y comentarios. Al crear el pedido recibe un número de seguimiento para consultar el avance, revisar los datos de la solicitud y cancelar mientras el repartidor aún no haya recogido el scooter.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Aplicación Android para repartidores</strong></div><p>El repartidor inicia sesión, consulta los pedidos disponibles en «Todos los pedidos», acepta una solicitud y la gestiona desde «Mis pedidos». Desde allí actualiza el avance de la entrega y completa las acciones asignadas.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Backend y API</strong></div><p>Los servicios administran los repartidores y los pedidos, permiten consultar el estado mediante el número de seguimiento y procesan acciones como la autenticación, cancelación y eliminación de repartidores.</p></div>
+                  </div></div>
+                  <div class="content-grid" style="margin-top:20px">
+                    <div class="content-block"><h4>Objetivo de QA</h4><p>Comprobar que la información y los estados del alquiler se mantuvieran coherentes entre la web, la aplicación del repartidor y los servicios backend, incluyendo validaciones de datos, reglas del proceso y escenarios de conectividad.</p></div>
+                    <div class="content-block"><h4>Herramientas</h4><ul class="tag-list"><li>Excel</li><li>Android Studio</li><li>Postman</li><li>Chrome DevTools</li><li>Jira</li></ul></div>
                   </div>
                 </section>
+
                 <section class="content-pane" id="scooter-work" role="tabpanel" aria-labelledby="scooter-tab-work" data-p="work" hidden>
                   <div class="content-block"><h4>Responsabilidades y actividades</h4><ul>
-                    <li>Analicé los requisitos para identificar comportamientos esperados, reglas de validación y escenarios de prueba.</li>
-                    <li>Diseñé y ejecuté casos de prueba y listas de comprobación para las diferentes funcionalidades.</li>
-                    <li>En web, validé el seguimiento de pedidos, la información del usuario, los estados, las cancelaciones y los retrasos en las entregas.</li>
-                    <li>En formularios, comprobé campos, formatos, longitudes y límites mediante valores válidos e inválidos.</li>
-                    <li>En móvil, validé notificaciones push, su contenido y el comportamiento de la aplicación en primer plano, segundo plano y cerrada, además de escenarios de conectividad.</li>
-                    <li>En API, probé operaciones de creación y eliminación de repartidores, consulta de pedidos por número de seguimiento y cancelación de pedidos.</li>
-                    <li>Documenté defectos en Jira con títulos descriptivos, pasos de reproducción, resultados esperados y resultados actuales.</li>
+                    <li>Analicé los requisitos y tracé los principales flujos entre el cliente, el repartidor y los servicios API para definir qué debía comprobarse.</li>
+                    <li>Diseñé y ejecuté listas de comprobación, escenarios de validación de datos y casos de prueba para las funcionalidades web, móvil y API.</li>
+                    <li>En la web, validé el formulario de alquiler, la consulta del pedido mediante su número de seguimiento, la visualización de los datos del cliente y la secuencia de estados del alquiler.</li>
+                    <li>Comprobé las reglas de cancelación: la opción está disponible mientras el repartidor no haya recogido el scooter y deja de estar disponible después de ese momento.</li>
+                    <li>Verifiqué el comportamiento de los estados de entrega, el inicio y finalización del periodo de alquiler, los retrasos y los mensajes informativos asociados.</li>
+                    <li>En Android, probé el inicio de sesión del repartidor, las vistas «Todos los pedidos» y «Mis pedidos», la aceptación y gestión de solicitudes, y las notificaciones push.</li>
+                    <li>Evalué escenarios móviles con la aplicación en primer plano, segundo plano o cerrada, además de pérdida, ausencia y recuperación de conexión a Internet.</li>
+                    <li>En API, validé operaciones de creación, autenticación y eliminación de repartidores, consulta de pedidos por número de seguimiento y cancelación de pedidos.</li>
+                    <li>Contrasté respuestas HTTP y datos devueltos, e hice comprobaciones de consistencia de registros relacionados con repartidores y pedidos.</li>
+                    <li>Documenté 28 reportes de errores en Jira con títulos descriptivos, pasos de reproducción y comparación entre resultados esperados y actuales.</li>
                   </ul></div>
                 </section>
+
                 <section class="content-pane" id="scooter-detail" role="tabpanel" aria-labelledby="scooter-tab-detail" data-p="detail" hidden>
-                  <div class="content-block full"><h4>Distribución de los elementos de prueba</h4><div class="scope-grid">
-                    <div class="scope-card"><div class="scope-card-top"><strong>Checklist web</strong><b>45</b></div><p>Validaciones de interfaz y comportamiento funcional.</p></div>
-                    <div class="scope-card"><div class="scope-card-top"><strong>Validación de datos</strong><b>36</b></div><p>Escenarios de formularios y reglas de entrada.</p></div>
-                    <div class="scope-card"><div class="scope-card-top"><strong>Casos móviles</strong><b>19</b></div><p>Notificaciones, estados de aplicación y conectividad.</p></div>
-                    <div class="scope-card"><div class="scope-card-top"><strong>Validaciones API</strong><b>51</b></div><p>Operaciones y respuestas de los servicios backend.</p></div>
+                  <div class="content-block full"><h4>Flujo funcional evaluado</h4><ol class="step-list">
+                    <li><strong>Solicitud del alquiler</strong>El cliente completa el formulario web con sus datos, dirección, fecha, duración y preferencias del scooter.</li>
+                    <li><strong>Seguimiento del pedido</strong>La web muestra un número de seguimiento y permite consultar los datos y el estado actual de la solicitud.</li>
+                    <li><strong>Gestión del repartidor</strong>El repartidor inicia sesión en Android, revisa los pedidos disponibles y acepta uno para gestionarlo desde «Mis pedidos».</li>
+                    <li><strong>Entrega del scooter</strong>La aplicación del repartidor actualiza el proceso y la web refleja los estados de llegada y entrega.</li>
+                    <li><strong>Periodo de alquiler</strong>La web indica cuándo comienza y termina el alquiler; al finalizar, informa que el repartidor recogerá el scooter.</li>
+                  </ol></div>
+
+                  <div class="content-block full" style="margin-top:22px"><h4>Distribución de los 151 elementos de prueba</h4><div class="scope-grid">
+                    <div class="scope-card"><div class="scope-card-top"><strong>Checklist web</strong><b>45</b></div><p>Consulta del pedido, datos del cliente, estados, cancelación y mensajes de seguimiento.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Validación de datos</strong><b>36</b></div><p>Campos del formulario, formatos, clases de equivalencia y valores límite.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Casos móviles</strong><b>19</b></div><p>Gestión de pedidos, notificaciones push, estados de la aplicación y conectividad.</p></div>
+                    <div class="scope-card"><div class="scope-card-top"><strong>Validaciones API</strong><b>51</b></div><p>Autenticación y operaciones de repartidores y pedidos, con verificación de respuestas.</p></div>
                   </div></div>
-                  <div class="content-grid" style="margin-top:21px">
+
+                  <div class="content-block full" style="margin-top:22px"><h4>Campos y reglas de datos validados</h4><p>Nombre, apellido, dirección, estación de metro, teléfono, fecha de entrega, periodo de alquiler, color del scooter y comentario. Comprobé entradas válidas e inválidas, formatos, longitudes y límites establecidos por los requisitos.</p></div>
+
+                  <div class="content-block full" style="margin-top:22px"><h4>Operaciones API evaluadas</h4><div class="table-wrap"><table><thead><tr><th>Operación</th><th>Endpoint</th><th>Validación</th></tr></thead><tbody>
+                    <tr><td>Crear repartidor</td><td><code>POST /api/v1/courier</code></td><td>Datos de registro, campos requeridos, duplicados y persistencia.</td></tr>
+                    <tr><td>Autenticar repartidor</td><td><code>POST /api/v1/courier/login</code></td><td>Credenciales válidas e inválidas y respuesta de autenticación.</td></tr>
+                    <tr><td>Eliminar repartidor</td><td><code>DELETE /api/v1/courier/:id</code></td><td>Identificadores existentes e inexistentes y consistencia de registros relacionados.</td></tr>
+                    <tr><td>Consultar pedido</td><td><code>GET /api/v1/orders/track?t=...</code></td><td>Recuperación de datos por número de seguimiento y estado del pedido.</td></tr>
+                    <tr><td>Cancelar pedido</td><td><code>PUT /api/v1/orders/cancel</code></td><td>Disponibilidad y respuesta de la operación de cancelación.</td></tr>
+                  </tbody></table></div></div>
+
+                  <div class="content-grid" style="margin-top:22px">
                     <div class="content-block"><h4>Técnicas de diseño</h4><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Tablas de decisión</li></ul></div>
                     <div class="content-block"><h4>Ejemplo de defecto · TAREA2_003</h4><p>El mensaje mostrado al ingresar un valor inválido en el campo Address no coincidía con el comportamiento especificado en los requisitos.</p><div class="callout"><strong>Esperado:</strong> mensaje de validación definido en los requisitos.<br><strong>Actual:</strong> la aplicación mostraba un mensaje diferente.</div></div>
                   </div>
-                  <div class="callout">Los 151 elementos incluyen checklists, escenarios de validación y casos de prueba; no todos corresponden a casos formales con la misma estructura.</div>
+                  <div class="callout">Los 151 elementos incluyen listas de comprobación, escenarios de validación y casos de prueba; no todos corresponden a casos formales con la misma estructura.</div>
                 </section>
+
                 <section class="content-pane" id="scooter-results" role="tabpanel" aria-labelledby="scooter-tab-results" data-p="results" hidden>
-                  <div class="content-block"><h4>Evaluación</h4><p>La revisión final de TripleTen destacó la organización de las pruebas, la aplicación de técnicas de diseño, la documentación de defectos y la validación de servicios API.</p></div>
+                  <div class="content-block"><h4>Resultados</h4><p>Diseñé y ejecuté 151 elementos de prueba distribuidos entre web, validación de datos, móvil y API. Documenté 28 reportes de errores en Jira, con información para reproducir los comportamientos observados y contrastarlos con los requisitos.</p></div>
+                  <div class="content-block" style="margin-top:18px"><h4>Evaluación de TripleTen</h4><p>La revisión final destacó la organización de las pruebas, la aplicación de técnicas de diseño, la documentación de defectos y la validación de servicios API. Como oportunidad de mejora, recomendó ampliar las pruebas de compatibilidad entre navegadores; esas comprobaciones no forman parte del alcance ejecutado, que se realizó en Chrome.</p></div>
                   <div class="project-footer-links"><a href="https://1drv.ms/x/c/abcff008918377e4/IQBW1-NGogwPQJ4s4_uyDeWHARe9RvK12xADL0jyy6Y8z1I?e=7y9GUa" target="_blank" rel="noopener noreferrer">Abrir casos de prueba y reportes de error ↗</a></div>
                 </section>
               </div>
@@ -633,9 +664,9 @@
         </div>
         <div class="skills-grid">
           <article class="skill-card"><h3>Pruebas de software</h3><ul class="tag-list"><li>Pruebas funcionales manuales</li><li>Diseño de casos de prueba</li><li>Pruebas web y móviles</li><li>API Testing</li><li>Pruebas positivas y negativas</li><li>Reporte de defectos</li></ul></article>
-          <article class="skill-card"><h3>Técnicas de diseño</h3><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Tablas de decisión</li><li>Validación de requisitos</li><li>Checklists</li></ul></article>
+          <article class="skill-card"><h3>Técnicas de diseño</h3><ul class="tag-list"><li>Partición de equivalencia</li><li>Análisis de valores límite</li><li>Tablas de decisión</li><li>Validación de requisitos</li><li>Listas de comprobación</li></ul></article>
           <article class="skill-card"><h3>Automatización de pruebas</h3><ul class="tag-list"><li>Python</li><li>pytest</li><li>Selenium WebDriver</li><li>Requests</li><li>Page Object Model</li><li>WebDriverWait</li><li>Expected Conditions</li></ul></article>
-          <article class="skill-card"><h3>Herramientas de QA</h3><ul class="tag-list"><li>Postman</li><li>Jira</li><li>Android Studio</li><li>Chrome</li><li>Git y GitHub</li><li>pytest</li><li>Selenium WebDriver</li><li>Requests</li></ul></article>
+          <article class="skill-card"><h3>Herramientas de QA</h3><ul class="tag-list"><li>Postman</li><li>Jira</li><li>Android Studio</li><li>Chrome DevTools</li><li>Excel</li><li>Git y GitHub</li></ul></article>
         </div>
       </div>
     </section>
