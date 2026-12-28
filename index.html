@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="light" data-language="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -114,6 +114,18 @@
       padding: 9px 12px; border-radius: 10px; transition: background .18s, color .18s;
     }
     .main-nav a:hover { color: var(--text); background: var(--surface-2); }
+    .language-switch {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+    }
+    .language-switch button {
+      min-width: 32px; border: 0; border-radius: 8px; padding: 7px 8px;
+      background: transparent; color: var(--muted); cursor: pointer;
+      font-size: 12px; font-weight: 750; transition: background .18s, color .18s;
+    }
+    .language-switch button[aria-pressed="true"] {
+      background: var(--surface-2); color: var(--accent);
+    }
     .theme-toggle {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px;
@@ -305,7 +317,9 @@
       .header-inner { min-height: 64px; gap: 10px; }
       .brand-text small { display: none; }
       .main-nav { gap: 0; }
-      .main-nav a { padding: 8px 9px; font-size: 12px; }
+      .main-nav a { padding: 8px 6px; font-size: 11px; }
+      .language-switch { gap: 1px; padding: 2px; }
+      .language-switch button { min-width: 29px; padding: 7px 6px; font-size: 11px; }
       .theme-toggle { width: 39px; height: 39px; padding: 0; }
       .theme-toggle span { display: none; }
       .hero { padding: 54px 0 28px; }
@@ -356,6 +370,10 @@
           <a href="#habilidades">Habilidades</a>
           <a href="#contacto">Contacto</a>
         </nav>
+        <div class="language-switch" id="languageSwitch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-language="es" aria-label="Español" aria-pressed="true">ES</button>
+          <button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" aria-pressed="false">
           <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <span>Tema</span>
@@ -737,8 +755,36 @@
       const projectButtons = [...document.querySelectorAll("[data-go]")];
       const themeToggle = document.getElementById("themeToggle");
       const themeIcon = document.getElementById("themeIcon");
+      const languageButtons = [...document.querySelectorAll("[data-language]")];
       const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
       const moonIcon = '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>';
+
+      function detectBrowserLanguage() {
+        const browserLanguage = (navigator.languages?.[0] || navigator.language || "es").toLowerCase();
+        return browserLanguage.startsWith("en") ? "en" : "es";
+      }
+
+      function setLanguagePreference(language, persist = true) {
+        const selectedLanguage = language === "en" ? "en" : "es";
+        document.documentElement.dataset.language = selectedLanguage;
+        languageButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.language === selectedLanguage));
+        });
+        if (persist) {
+          try { localStorage.setItem("portfolio-language", selectedLanguage); }
+          catch (_) { /* La selección sigue funcionando sin almacenamiento. */ }
+        }
+      }
+
+      let initialLanguage = detectBrowserLanguage();
+      try {
+        const savedLanguage = localStorage.getItem("portfolio-language");
+        if (savedLanguage === "es" || savedLanguage === "en") initialLanguage = savedLanguage;
+      } catch (_) { /* Usa el idioma detectado en el navegador. */ }
+      setLanguagePreference(initialLanguage, false);
+      languageButtons.forEach((button) => {
+        button.addEventListener("click", () => setLanguagePreference(button.dataset.language));
+      });
 
       function showProject(id, updateHash = true) {
         const selected = projectViews.find((view) => view.id === id) || projectViews[0];
