@@ -777,6 +777,7 @@
       );
       const englishAriaLabels = {
         "Ir al inicio": "Go to home",
+        "Language / Idioma": "Language",
         "Navegación principal": "Main navigation",
         "Cambiar tema": "Change theme",
         "Descargar CV en PDF": "Download CV (PDF)",
@@ -804,8 +805,10 @@
           const trimmedValue = originalValue.trim();
           const translation = language === "en" ? englishText[trimmedValue] : null;
           if (translation !== null && translation !== undefined) {
-            const leadingWhitespace = originalValue.match(/^\\s*/)?.[0] || "";
-            const trailingWhitespace = originalValue.match(/\\s*$/)?.[0] || "";
+            const leadingLength = originalValue.length - originalValue.trimStart().length;
+            const trailingLength = originalValue.length - originalValue.trimEnd().length;
+            const leadingWhitespace = originalValue.slice(0, leadingLength);
+            const trailingWhitespace = trailingLength ? originalValue.slice(-trailingLength) : "";
             node.nodeValue = leadingWhitespace + translation + trailingWhitespace;
           } else {
             node.nodeValue = originalValue;
@@ -838,6 +841,11 @@
         }
         const ogLocale = document.querySelector('meta[property="og:locale"]');
         if (ogLocale) ogLocale.content = language === "en" ? "en_US" : "es_CO";
+
+        const isDarkTheme = document.documentElement.dataset.theme === "dark";
+        themeToggle.setAttribute("aria-label", language === "en"
+          ? (isDarkTheme ? "Switch to light theme" : "Switch to dark theme")
+          : (isDarkTheme ? "Activar tema claro" : "Activar tema oscuro"));
 
         languageButtons.forEach((button) => {
           button.setAttribute("aria-pressed", String(button.dataset.language === language));
